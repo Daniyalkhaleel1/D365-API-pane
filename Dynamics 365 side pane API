@@ -1,0 +1,24 @@
+const pane = await Xrm.App.sidePanes.createPane({
+    title: "This is your AI assistant",
+    hideHeader: true,
+    isSelected: false,
+    paneId: PANEL_ID,
+    canClose: true,
+    width: 500,
+    alwaysRender: true,
+});
+
+// Add event listener for state changes
+pane.addOnStateChanged((eventArgs) => {
+    const state = eventArgs.getEventSource().state; 
+    // Possible values: "hidden", "expanded", "collapsed"
+
+    if (state === "expanded") {
+        console.log("Pane expanded");
+        // 👉 Place your logic here for when the pane is shown again
+    } else if (state === "hidden") {
+        console.log("Pane hidden");
+    } else if (state === "collapsed") {
+        console.log("Pane collapsed");
+    }
+});
